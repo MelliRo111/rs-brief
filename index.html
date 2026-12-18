@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бриф на видео · RS production</title>
+<meta name="description" content="Расскажите о вашем видео: ответьте на вопросы, и мы вернёмся с идеей, сроками и сметой.">
+<meta property="og:title" content="Бриф на видео · RS production">
+<meta property="og:description" content="Ответьте на вопросы, и мы вернёмся с идеей, сроками и сметой.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0E0E; --line:rgba(255,255,255,.10); --ink:#F2F4F3; --mute:rgba(242,244,243,.58);
+  --acc:#FF5A72; --mint:#39F2AE; --glass:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(92vw,920px);margin:0 auto;position:relative}
+
+/* подсветка за стеклом */
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.38;will-change:transform}
+.glow i:nth-child(1){width:46vw;height:46vw;background:var(--mint);top:-12vw;left:-10vw;animation:drift1 26s ease-in-out infinite alternate}
+.glow i:nth-child(2){width:40vw;height:40vw;background:var(--acc);bottom:-14vw;right:-8vw;animation:drift2 30s ease-in-out infinite alternate}
+.glow i:nth-child(3){width:28vw;height:28vw;background:#6C5CFF;top:40%;left:45%;opacity:.22;animation:drift3 34s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vw,22vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-20vw,-26vh) scale(1.1)}}
+@keyframes drift3{to{transform:translate(-30vw,18vh) scale(.85)}}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* висящий прогресс справа */
+.prog{position:fixed;right:clamp(14px,2.4vw,32px);top:clamp(14px,2.4vw,28px);z-index:20;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:100px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 36px rgba(0,0,0,.35);font:700 14px/1 Manrope;transition:box-shadow .4s}
+.prog svg{width:34px;height:34px;transform:rotate(-90deg);display:block}
+.prog circle{fill:none;stroke-width:3.5}
+.prog .tr{stroke:rgba(255,255,255,.12)}
+.prog .fl{stroke:url(#pg);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:94.25;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.prog small{display:block;font-weight:500;font-size:11.5px;color:var(--mute);margin-top:3px}
+.prog.full{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(57,242,174,.5),0 12px 40px rgba(57,242,174,.3)}
+
+/* подсветка за курсором */
+.cursor{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(57,242,174,.30),rgba(255,90,114,.16) 45%,transparent 70%);filter:blur(40px);opacity:0;transition:opacity .6s}
+.cursor.on{opacity:1}
+.q:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 60%)}
+.q:hover:before{opacity:1}
+.qh,.qb{position:relative}
+
+/* обложка */
+.hero{padding:clamp(56px,9vw,110px) 0 clamp(36px,5vw,64px)}
+.title{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px);margin:0 0 18px}
+.title img{height:clamp(70px,8vw,104px);display:block;filter:drop-shadow(0 8px 30px rgba(57,242,174,.35))}
+.title i{width:1px;align-self:stretch;background:var(--line)}
+h1{font:800 clamp(44px,6vw,68px)/1 Manrope;letter-spacing:-.035em;margin:0}
+.sub{font:600 clamp(22px,2.6vw,30px)/1.2 Manrope;letter-spacing:-.015em;margin:0 0 22px}
+.sub span{color:var(--acc)}
+.lead{max-width:600px;font-size:clamp(16px,1.5vw,18px);color:var(--mute);margin:0 0 32px;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.facts span{background:var(--glass);border:1px solid var(--line);border-radius:100px;padding:9px 16px;font-size:14px;color:var(--mute);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.facts b{color:var(--ink);font-weight:700}
+.facts a.tg{border:1px solid var(--acc);color:var(--ink);background:rgba(255,90,114,.14);border-radius:100px;padding:9px 16px;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s,box-shadow .2s}
+.facts a.tg:hover{background:var(--acc);box-shadow:0 8px 30px rgba(255,90,114,.4)}
+
+/* разделы */
+.sec{padding:clamp(48px,7vw,80px) 0 4px}
+.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:24px}
+.sec-num{font:800 15px/1 Manrope;color:var(--mint);letter-spacing:.04em}
+.sec-head h2{font:800 clamp(24px,3vw,34px)/1.15 Manrope;letter-spacing:-.025em;margin:0}
+.sec-head p{margin:8px 0 0;color:var(--mute)}
+
+.q{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:26px 28px 28px;margin-bottom:12px;
+   backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.25);transition:border-color .3s,box-shadow .3s,transform .3s}
+.q:hover{border-color:rgba(255,255,255,.18)}
+.q:focus-within{border-color:rgba(57,242,174,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 4px rgba(57,242,174,.08),0 24px 60px rgba(57,242,174,.12)}
+.q.done .qn{background:var(--mint);color:var(--bg);border-color:var(--mint);transform:scale(1.06)}
+.qh{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.qn{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:700 12px/1 Manrope;color:var(--mute);transition:.3s cubic-bezier(.2,.8,.2,1)}
+.qt{font-weight:700;font-size:18px;line-height:1.4;padding-top:3px;text-wrap:pretty;letter-spacing:-.01em}
+.hint{display:block;font-weight:400;font-size:15px;color:var(--mute);margin-top:5px;letter-spacing:0}
+.qb{padding-left:48px}
+
+/* появление при прокрутке */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+input[type=text],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:10px 0;outline:none;resize:vertical;transition:border-color .25s}
+textarea{min-height:46px;field-sizing:content}
+input[type=text]:focus,textarea:focus{border-color:var(--mint)}
+::placeholder{color:rgba(242,244,243,.3)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:100px;padding:9px 17px;font-size:15px;font-weight:500;cursor:pointer;user-select:none;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
+.chip span:hover{border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;box-shadow:0 6px 22px rgba(255,90,114,.35);animation:pop .25s ease}
+.chip input:focus-visible+span{outline:2px solid var(--mint);outline-offset:2px}
+@keyframes pop{50%{transform:scale(1.06)}}
+.other{margin-top:2px}
+
+.note{border-left:2px solid var(--mint);padding:6px 0 6px 20px;margin:0 0 22px;color:var(--mute);font-size:15.5px;max-width:740px}
+.note b{color:var(--ink);font-weight:700}
+
+/* отправка */
+.send{padding:clamp(56px,8vw,100px) 0 40px;text-align:center}
+.send h2{font:800 clamp(28px,4vw,44px)/1.1 Manrope;letter-spacing:-.03em;margin:0 0 14px}
+.send p{color:var(--mute);margin:0 auto 32px;max-width:500px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;background:var(--acc);color:#fff;border:0;border-radius:100px;padding:20px 38px;font:700 16px/1 Manrope;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 36px rgba(255,90,114,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(255,90,114,.5)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.saved{font-size:13px;color:var(--mute);margin-top:20px}
+.ok{display:none;background:var(--glass);border:1px solid rgba(57,242,174,.45);border-radius:24px;padding:40px;max-width:600px;margin:0 auto;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 70px rgba(57,242,174,.15)}
+.ok.show{display:block;animation:pop .4s ease}
+
+footer{border-top:1px solid var(--line);padding:32px 0 44px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer img{height:28px;display:block}
+
+@media (max-width:700px){
+  .q{padding:22px 18px 22px;border-radius:18px}
+  .qb{padding-left:0}
+  .prog{padding:6px 12px 6px 6px}
+  .prog svg{width:28px;height:28px}
+  .prog small{display:none}
+  .glow i{filter:blur(80px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .glow i{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .chip input:checked+span,.ok.show{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="glow"><i></i><i></i><i></i></div>
+
+<div class="cursor" id="cur"></div>
+<div class="prog" id="prog"><svg viewBox="0 0 36 36"><defs><linearGradient id="pg"><stop offset="0" stop-color="#39F2AE"/><stop offset="1" stop-color="#FF5A72"/></linearGradient></defs><circle class="tr" cx="18" cy="18" r="15"/><circle class="fl" id="ring" cx="18" cy="18" r="15"/></svg><div><span id="pct">0%</span><small id="cnt"></small></div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="title"><img src="logo.png" alt="RS production"><i></i><h1>Бриф</h1></div>
+  <p class="sub">Расскажите о&nbsp;вашем <span>видео</span></p>
+  <p class="lead">Ответьте на&nbsp;вопросы, и&nbsp;мы вернёмся с&nbsp;идеей, сроками и&nbsp;сметой. Если на&nbsp;что-то пока нет ответа, пропустите: обсудим на&nbsp;созвоне.</p>
+  <div class="facts" id="facts">
+    <span><b id="nSec"></b> разделов</span><span><b>~10</b> минут</span><span>Черновик сохраняется в&nbsp;браузере</span>
+  </div>
+</div></section>
+
+<form id="f" class="wrap" autocomplete="on"></form>
+
+<section class="send" id="send"><div class="wrap">
+  <div id="sendBox">
+    <h2>Готово? Отправляйте</h2>
+    <p>Изучим ответы и&nbsp;вернёмся с&nbsp;идеей, сроками и&nbsp;сметой.</p>
+    <div class="btns"><button class="btn" id="go" type="button">Отправить бриф →</button></div>
+    <div class="saved" id="saved"></div>
+  </div>
+  <div class="ok" id="ok">
+    <h2 style="font-size:28px">Спасибо!</h2>
+    <p id="okText">Бриф у&nbsp;нас. Свяжемся в&nbsp;ближайшее время.</p>
+    <div class="btns"><button class="btn ghost" id="copy" type="button">Скопировать ответы</button><button class="btn ghost" id="dl" type="button">Скачать .txt</button></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="logo.png" alt="RS production">
+  <span>Видеопродакшн полного цикла</span>
+</div></footer>
+
+<script>
+/* Куда отправлять ответы (ссылка /exec из Google Apps Script). Пусто — покажем «скопировать/скачать». */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzVqrgbkrVgup7EJlYMBAvj9xQjwT1jmbyLgd1-0jIGODSBOcU12nTnKYNOArQVmi9RDw/exec';
+/* Username бота без @. Пусто — кнопку «Заполнить в Telegram» не показываем. */
+const BOT = '';
+
+// ВОПРОСЫ БРИФА — общие для сайта и бота. Источник: ATOM_БРИФ_RS Production.docx (18.12). После правки: python3 build.py
+// t — раздел, d — подзаголовок раздела (необязательно), note — справка (только на сайте)
+// q — вопрос, h — подсказка
+// c — можно выбрать несколько, r — только один, без c/r — свободный ответ
+// o — поле «свой вариант»: 1 = «Свой ответ», или своя подсказка текстом
+// x — вариант, который снимает все остальные галочки (и наоборот)
+const S = [
+ {t:'О проекте', q:[
+  {q:'Название проекта'},
+  {q:'Название юрлица, на котором приземлён проект'},
+  {q:'Желаемая дата готовности материала'},
+  {q:'Контактная информация', h:'Кто будет коммуницировать с продакшеном и имеет право ставить задачи, вносить правки: имя, должность, телефон, роль в проекте.'},
+ ]},
+ {t:'Задачи и аудитория', q:[
+  {q:'Ключевая задача видеоматериала', h:'Какую проблему компания пытается решить, создавая материал?', c:['Повышение продаж','Укрепление имиджа','Смена целевой аудитории','Презентация продукта / услуги','Обучение сотрудников','Демонстрация клиентского пути','Развлечение целевой аудитории'], o:1},
+  {q:'Целевая аудитория', h:'К кому мы обращаемся? Возраст, пол, профессия, интересы, стиль жизни. Желательно ответить на все вопросы!'},
+  {q:'К каким действиям должен подтолкнуть материал?', c:['Вдохновить на покупку','Вызвать доверие к бренду','Найти инвесторов','Увеличить охваты','Стать туториалом','Представить проект','Решить репутационные вопросы'], o:1},
+ ]},
+ {t:'Контент и стилистика', q:[
+  {q:'Формат материала', c:['Реалити-шоу','Рекламный ролик','Корпоративный фильм','Документальный фильм','Презентация','Сериал'], o:'Свой ответ, сколько серий, частота выхода'},
+  {q:'Ключевое сообщение', h:'Что зритель должен запомнить? 1–2 предложения.'},
+  {q:'Стиль и тон', c:['Серьёзный / официальный','Лёгкий / юмористический','Вдохновляющий / драматичный'], o:1},
+  {q:'Ограничения', h:'Что нельзя показывать, упоминать?'},
+  {q:'Какие эмоции НЕ должен вызвать материал?', c:['Грусть','Агрессию','Жалость'], o:1},
+  {q:'Примеры аналогичных видео, которые нравятся', h:'Ссылки.'},
+  {q:'Примеры удачных видео, создаваемых на заказ ранее', h:'Ссылки.'},
+ ]},
+ {t:'Технические требования', q:[
+  {q:'Хронометраж', h:'Сколько секунд / минут?'},
+  {q:'Язык', h:'На каком языке должен быть материал?', c:['Оригинальный','Дубляж','Войсовер (перевод поверх оригинала)','Нейроперевод']},
+  {q:'Необходимость субтитров', h:'На каком языке / языках?'},
+  {q:'Фирменный стиль', h:'Цвета, которые обязательно нужно использовать. Логотипы: ссылка на бренд- или логобук. Ссылка на фирстиль.'},
+  {q:'Нужны ли графические решения?'},
+  {q:'Где будет размещаться материал?', c:['ТВ','Соцсети','Сайт','YouTube','RuTube','Пересылка в мессенджерах'], o:1},
+ ]},
+ {t:'Производство', q:[
+  {q:'Бюджет', h:'Диапазон.'},
+  {q:'Этапы согласований', h:'На каких этапах хотели бы согласовывать материал?', c:['Концепция','Сценарий','Шутинг-план','Болл-парк (приблизительная оценка стоимости)','Реквизит','Актёры / сотрудники','Локации','Хочу видеть сразу готовый материал'], x:'Хочу видеть сразу готовый материал'},
+ ]},
+ {t:'Дополнительно', q:[
+  {q:'Нужна ли адаптация финальной версии материала под определённые форматы? Какие?'},
+  {q:'Какой дополнительный материал необходимо подготовить из финальной версии?'},
+  {q:'Кто утверждает финальную версию?', h:'ФИО, роль в проекте, должность.'},
+ ]},
+];
+
+
+if (BOT) document.getElementById('facts').insertAdjacentHTML('beforeend', `<a class="tg" href="https://t.me/${BOT}?start=site" target="_blank">Удобнее в&nbsp;Telegram →</a>`);
+document.getElementById('nSec').textContent = S.length;
+
+const nbsp = s => s.replace(/(^|\s)([а-яёА-ЯЁa-zA-Z]{1,2})\s/g,'$1$2 ');
+const f = document.getElementById('f'); let n = 0, html = '';
+S.forEach((s,si)=>{
+  html += `<section class="sec" id="s${si+1}"><div class="sec-head"><div class="sec-num">0${si+1}</div><h2>${s.t}</h2>${s.d?`<p>${s.d}</p>`:''}</div>`;
+  if(s.note) html += `<p class="note">${s.note}</p>`;
+  s.q.forEach(q=>{
+    n++; const id='q'+n; let b='';
+    const opts = q.c||q.r;
+    if(opts){ b+='<div class="chips">'+opts.map(o=>`<label class="chip"><input type="${q.c?'checkbox':'radio'}" name="${id}" value="${o}"><span>${nbsp(o)}</span></label>`).join('')+'</div>';
+      if(q.o) b+=`<input type="text" class="other" name="${id}_x" placeholder="${q.o===1?'Свой ответ':q.o}">`;
+    } else b+=`<textarea name="${id}" rows="1" placeholder="Ваш ответ"></textarea>`;
+    html += `<div class="q" data-q="${id}"><div class="qh"><div class="qn">${n}</div><div class="qt">${nbsp(q.q)}${q.h?`<span class="hint">${nbsp(q.h)}</span>`:''}</div></div><div class="qb">${b}</div></div>`;
+  });
+  html += '</section>';
+});
+f.innerHTML = html;
+
+const KEY='rs-brief-video', TOTAL=n;
+function data(){const o={};new FormData(f).forEach((v,k)=>{v=String(v).trim();if(!v)return;o[k]=o[k]?o[k]+', '+v:v});return o}
+function update(){
+  const d=data(); let done=0;
+  document.querySelectorAll('.q').forEach(el=>{const id=el.dataset.q,ok=!!(d[id]||d[id+'_x']);el.classList.toggle('done',ok);if(ok)done++});
+  const p=Math.round(done/TOTAL*100); document.getElementById('ring').style.strokeDashoffset=94.25*(1-p/100);document.getElementById('cnt').textContent=done+' из '+TOTAL;document.getElementById('prog').classList.toggle('full',p===100); document.getElementById('pct').textContent=p+'%';
+  localStorage.setItem(KEY,JSON.stringify(d));
+  document.getElementById('saved').textContent = done?`Отвечено ${done} из ${TOTAL}. Черновик сохранён в этом браузере.`:'';
+}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEach(([k,v])=>{
+  const els=f.elements[k]; if(!els)return;
+  if(els.length&&els[0]&&els[0].type){[...els].forEach(e=>{if(v.split(', ').includes(e.value))e.checked=true})}
+  else if(els.type==='checkbox'||els.type==='radio'){if(v.split(', ').includes(els.value))els.checked=true}
+  else els.value=v;
+})}catch(e){}
+(function(){const c=document.getElementById('cur');if(matchMedia('(hover:none)').matches)return;
+ let x=innerWidth/2,y=innerHeight/3,tx=x,ty=y;
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;c.classList.add('on');
+  const q=e.target.closest&&e.target.closest('.q');if(q){const r=q.getBoundingClientRect();q.style.setProperty('--mx',(e.clientX-r.left)+'px');q.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+ document.addEventListener('pointerleave',()=>c.classList.remove('on'));
+ const k=matchMedia('(prefers-reduced-motion:reduce)').matches?1:.08;
+ (function t(){x+=(tx-x)*k;y+=(ty-y)*k;c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(t)})();})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.q,.sec-head,.hero .wrap>*').forEach((el,i)=>{el.classList.add('rv');if(el.closest('.hero'))el.style.transitionDelay=(i*90)+'ms';io.observe(el)});
+f.addEventListener('change',e=>{const t=e.target;if(t.type!=='checkbox'||!t.checked)return;
+  const n=+t.name.slice(1),q=S.flatMap(s=>s.q)[n-1];if(!q||!q.x)return;
+  f.querySelectorAll(`input[name="${t.name}"]`).forEach(o=>{if(o!==t&&(t.value===q.x||o.value===q.x))o.checked=false});});
+f.addEventListener('input',update); f.addEventListener('change',update); update();
+
+function rows(){
+  const d=data(); let i=0, r=[];
+  S.forEach(s=>s.q.forEach(q=>{i++;r.push([`${i}. ${q.q}`,[d['q'+i],d['q'+i+'_x']].filter(Boolean).join(' — ')])}));
+  return r;
+}
+function asText(){
+  const r=rows(); let t='БРИФ НА ВИДЕО · RS PRODUCTION\n'; let i=0;
+  S.forEach((s,si)=>{t+=`\n0${si+1}. ${s.t.toUpperCase()}\n`;s.q.forEach(()=>{const [q,a]=r[i++];t+=`${q}\n   ${a||'—'}\n`})});
+  return t;
+}
+document.getElementById('go').onclick=async e=>{
+  const ok=document.getElementById('ok'), txt=document.getElementById('okText');
+  e.target.disabled=true; e.target.textContent='Отправляем…';
+  if(ENDPOINT){ try{ await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({source:'сайт',text:asText(),rows:rows()})}); }
+    catch(err){ txt.textContent='Не получилось отправить. Скопируйте ответы и пришлите нам в мессенджер.'; } }
+  else txt.innerHTML='Скопируйте ответы и&nbsp;пришлите нам в&nbsp;мессенджер или на&nbsp;почту&nbsp;— или скачайте файлом.';
+  document.getElementById('sendBox').style.display='none'; ok.classList.add('show');
+};
+document.getElementById('copy').onclick=e=>{navigator.clipboard.writeText(asText());e.target.textContent='Скопировано ✓'};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([asText()],{type:'text/plain'}));a.download='бриф_RS_production.txt';a.click()};
+</script>
+</body>
+</html>

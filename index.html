@@ -119,6 +119,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--mint)}
 .btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .saved{font-size:13px;color:var(--mute);margin-top:20px}
+.again{background:none;border:0;color:var(--mute);font:600 13px/1 Manrope;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:12px;padding:6px}
+.again:hover{color:var(--ink)}
 .ok{display:none;background:var(--glass);border:1px solid rgba(57,242,174,.45);border-radius:24px;padding:40px;max-width:600px;margin:0 auto;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 70px rgba(57,242,174,.15)}
 .ok.show{display:block;animation:pop .4s ease}
 
@@ -164,11 +166,12 @@ footer img{height:28px;display:block}
     <p>Изучим ответы и&nbsp;вернёмся с&nbsp;идеей, сроками и&nbsp;сметой.</p>
     <div class="btns"><button class="btn" id="go" type="button">Отправить бриф →</button></div>
     <div class="saved" id="saved"></div>
+    <button class="again" id="again" type="button" hidden>Очистить ответы и начать заново</button>
   </div>
   <div class="ok" id="ok">
     <h2 style="font-size:28px">Спасибо!</h2>
     <p id="okText">Бриф у&nbsp;нас. Свяжемся в&nbsp;ближайшее время.</p>
-    <div class="btns"><button class="btn ghost" id="copy" type="button">Скопировать ответы</button><button class="btn ghost" id="dl" type="button">Скачать .txt</button></div>
+    <div class="btns"><button class="btn ghost" id="copy" type="button">Скопировать ответы</button><button class="btn ghost" id="dl" type="button">Скачать .txt</button><button class="btn ghost" id="again2" type="button">Заполнить новый бриф</button></div>
   </div>
 </div></section>
 
@@ -266,6 +269,7 @@ function update(){
   document.querySelectorAll('.q').forEach(el=>{const id=el.dataset.q,ok=!!(d[id]||d[id+'_x']);el.classList.toggle('done',ok);if(ok)done++});
   const p=Math.round(done/TOTAL*100); document.getElementById('ring').style.strokeDashoffset=94.25*(1-p/100);document.getElementById('cnt').textContent=done+' из '+TOTAL;document.getElementById('prog').classList.toggle('full',p===100); document.getElementById('pct').textContent=p+'%';
   localStorage.setItem(KEY,JSON.stringify(d));
+  document.getElementById('again').hidden=!done;
   document.getElementById('saved').textContent = done?`Отвечено ${done} из ${TOTAL}. Черновик сохранён в этом браузере.`:'';
 }
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');Object.entries(d).forEach(([k,v])=>{
@@ -308,6 +312,15 @@ document.getElementById('go').onclick=async e=>{
 };
 document.getElementById('copy').onclick=e=>{navigator.clipboard.writeText(asText());e.target.textContent='Скопировано ✓'};
 document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([asText()],{type:'text/plain'}));a.download='бриф_RS_production.txt';a.click()};
+function restart(ask){
+  if(ask&&!confirm('Стереть все ответы и начать бриф заново?'))return;
+  f.reset(); localStorage.removeItem(KEY); update();
+  const go=document.getElementById('go'); go.disabled=false; go.textContent='Отправить бриф →';
+  document.getElementById('ok').classList.remove('show'); document.getElementById('sendBox').style.display='';
+  scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('again').onclick=()=>restart(true);
+document.getElementById('again2').onclick=()=>restart(false);
 </script>
 </body>
 </html>
